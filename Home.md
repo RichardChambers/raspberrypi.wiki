@@ -6,6 +6,24 @@ The first purpose is to have a copy of my work which I can share with others. Th
 
 I am primarily using Raspbian for these projects. Any projects with Windows 10 IoT and UWP applications will be clearly marked.
 
+The C language programs use the wiringPi library.
+The project source code is in the C or C++ programming language and uses the wiringPi library in order to interface with the Raspberry Pi GPIO board.
+
+The library was already part of my Raspbian build and I did not need to install it. You can check if it is already installed by using the following command line: gpio -v which should print out something like:
+
+>pi@raspberrypi:~ $ gpio -v 
+>gpio version: 2.44 Copyright (c) 2012-2017 Gordon Henderson This is free software with ABSOLUTELY NO WARRANTY. For details type: gpio -warranty
+>
+>Raspberry Pi Details: Type: Pi 3, Revision: 02, Memory: 1024MB, Maker: Embest
+>
+>Device tree is enabled. *--> Raspberry Pi 3 Model B Rev 1.2
+>This Raspberry Pi supports user-level GPIO access.
+>pi@raspberrypi:~ $
+
+The wiringPi GPIO Interface library for the Raspberry Pi is at URL: http://www.wiringpi.com
+
+The web site has a blog with quite a bit of information about using the library and the Raspberry Pi. The library has also been ported to other boards and several different programming languages.
+
 ## My Setup
 
 I have a Raspberry Pi 3 Model B kit I bought from newegg.com sold by Makerbright. The kit is composed of:
