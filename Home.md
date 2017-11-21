@@ -28,6 +28,8 @@ The wiringPi GPIO Interface library for the Raspberry Pi is at URL: http://www.w
 
 The web site has a blog with quite a bit of information about using the library and the Raspberry Pi. The library has also been ported to other boards and several different programming languages.
 
+See as well this BCM2835 ARM Peripherals document describing the Broadcom board - http://www.element14.com/community/servlet/JiveServlet/downloadBody/43016-102-1-231518/Broadcom.Datasheet.pdf
+
 ## My Setup
 
 I have a Raspberry Pi 3 Model B kit I bought from newegg.com sold by Makerbright. The kit is composed of:
