@@ -3,14 +3,14 @@
 The project source code is in the C or C++ programming language and uses
 the wiringPi library in order to interface with the Raspberry Pi GPIO board.
 
-The wiringPi library has been included into other languages including python and JavaScript through Node.js.
+The wiringPi library has been included into other languages through various C interfaces including python and JavaScript through Node.js.
 
 WARNING: Be careful about the pins connected and used in experiments. The Raspberry Pi GPIO board has both 3.3v and 5v power pins. You can overload the I/O pins, which are 3.3v, by connecting them accidently to the 5v pin and render your Raspberry Pi dead.
 
 Also see this article about using GPIO.cleanup() of python on program exit.
   http://raspi.tv/2013/rpi-gpio-basics-3-how-to-exit-gpio-programs-cleanly-avoid-warnings-and-protect-your-pi
 
-Unfortunately the wiringPi library does not offer such a function however recommendations are to set any GPIO pins used to an INPUT state before exiting. https://raspberrypi.stackexchange.com/questions/44807/wiringpi-cleanup-command
+Unfortunately the wiringPi library itself does not offer such a function however recommendations are to set any GPIO pins used to an INPUT state and to reset any pullup or pulldown resistors as part of cleaning up before exiting. https://raspberrypi.stackexchange.com/questions/44807/wiringpi-cleanup-command
 
 The library was already part of my Raspbian build and I did not need to
 install it. You can check if it is already installed by using the following
@@ -37,8 +37,7 @@ The wiringPi GPIO Interface library for the Raspberry Pi is at URL:
   http://www.wiringpi.com
 
 The web site has a blog with quite a bit of information about using
-the library and the Raspberry Pi. The library has also been ported to
-other boards and several different programming languages.
+the library and the Raspberry Pi.
 
 Documentation on the Raspberry Pi GPIO board seems to be a bit sparse however here are some resources.
 
@@ -50,9 +49,15 @@ http://www.susa.net/wordpress/2012/06/raspberry-pi-relay-using-gpio/
 
 https://grantwinney.com/using-pullup-and-pulldown-resistors-on-the-raspberry-pi/
 
-The gpio utility of the wiringPi library has a readall command that shows the
-mapping of wiringPi pin designators and the official name of the pin.
+See as well this BCM2835 ARM Peripherals document describing the Broadcom board - http://www.element14.com/community/servlet/JiveServlet/downloadBody/43016-102-1-231518/Broadcom.Datasheet.pdf
 
+The gpio utility of the wiringPi library has a readall command that shows the
+mapping of wiringPi pin designators and the official name of the pin. The column labels
+indicate the pin naming sceme: BCM is Broadcom standard numbering, wPi is wiringPi library
+standard numbering, Name is the name and description of the pin. There are two sides to this
+text diagram reflecting the two sides of a standard T connector used with a breadboard.
+
+                  Side One                 ||                Side Two
     pi@raspberrypi:~ $ gpio readall
      +-----+-----+---------+------+---+---Pi 3---+---+------+---------+-----+-----+
      | BCM | wPi |   Name  | Mode | V | Physical | V | Mode | Name    | wPi | BCM |
