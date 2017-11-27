@@ -1,4 +1,9 @@
-## Notes on: Broadcom board and the GPIO interface
+## Notes on: Broadcom board and the GPIO interface and breadboards
+
+A plastic breadboard comes with the Osoyoo Raspberry Pi Starter Kit which is used for the various projects. A
+T connector is pressed into one edge of the breadboard with a 40 pin ribbon cable connecting the Raspberry Pi
+Broadcom component's 40 pin connector to the 40 pin connector on the T connector. See this article about
+how to use a breadboard: https://learn.sparkfun.com/tutorials/how-to-use-a-breadboard
 
 The project source code is in the C or C++ programming language and uses
 the wiringPi library in order to interface with the Raspberry Pi GPIO board.
@@ -32,6 +37,8 @@ which should print out something like:
       *--> Raspberry Pi 3 Model B Rev 1.2
       * This Raspberry Pi supports user-level GPIO access.
     pi@raspberrypi:~ $ 
+
+## Documentation on the wiringPi library and GPIO
 
 The wiringPi GPIO Interface library for the Raspberry Pi is at URL:
   http://www.wiringpi.com
