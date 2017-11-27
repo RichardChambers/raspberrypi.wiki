@@ -3,6 +3,8 @@
 The project source code is in the C or C++ programming language and uses
 the wiringPi library in order to interface with the Raspberry Pi GPIO board.
 
+The wiringPi library has been included into other languages including python and JavaScript through Node.js.
+
 WARNING: Be careful about the pins connected and used in experiments. The Raspberry Pi GPIO board has both 3.3v and 5v power pins. You can overload the I/O pins, which are 3.3v, by connecting them accidently to the 5v pin and render your Raspberry Pi dead.
 
 Also see this article about using GPIO.cleanup() of python on program exit.
