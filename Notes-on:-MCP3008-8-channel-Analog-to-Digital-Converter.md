@@ -10,6 +10,9 @@ The Reference Voltage must be the maximum voltage that the Signal Voltage may at
 
 The Raspberry Pi 3 offers two SPI channels.
 
+## Pin out and pin connection diagram
+
+![diagram of MCP3008 and Raspberry Pi connection diagram](https://github.com/RichardChambers/raspberrypi/blob/master/wiki_images/MCP3008_Diagram.png)
 
 ## Further reading
 
