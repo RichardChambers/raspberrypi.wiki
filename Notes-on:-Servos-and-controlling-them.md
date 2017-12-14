@@ -1,8 +1,14 @@
 ## Notes on: Servos and controlling them
 
-A servo is a device which contains an electrical motor with gears to rotate a shaft to a particular angular position. A servo shaft position feedback circuitry determines the current angular position of the shaft and circuitry to receive a signal indicating a current desired shaft angular position is used to receive shaft rotation commands.
+A servo is a device which contains an electrical motor with gears to rotate a shaft to a particular angular position. Two other components are used in the control of the servo shaft. A servo shaft position feedback circuitry determines the current angular position of the shaft. A servo shaft position request circuitry receives an analogue signal indicating a current desired shaft angular position in the form of periodic pulses whose width indicates the desired position.
 
 The electrical motor of a servo is typically a small DC motor that has high RPM but low torque and gears are used to gear down the speed at which the servo shaft is turned by the motor while increasing the torque applied to the motion of rotating the shaft.
+
+The servo shaft feedback circuitry is normally in the form of a potentiometer attached to the servo shaft which indicates the current shaft position with a particular voltage level, from zero to the maximum reference voltage indicating where in the range of angular motion the shaft is currently positioned.
+
+The servo shaft position request circuitry is connected to a source of pulses in which the pulses are repeated at 50 Hz or 50 times per second. The width of the pulse indicates the desired servo shaft angular position.
+
+Within the servo there is circuitry which compares the servo shaft angular position as reported by the potentiometer against the requested shaft angular position as reported by the pulse width. A difference is reduced by using the motor of the servo to rotate the shaft in one direction or the other until the difference between the two signals, the potentiometer and the pulse circuitry is reduced to an acceptable amount of difference, the accuracy or allowable error factor of the positioning circuitry.
 
 Different servos have different ranges of motion. The SG90 servo is a fairly standard component of most hobbyist kits and has a range of 180 degrees.
 
