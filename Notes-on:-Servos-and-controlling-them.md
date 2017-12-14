@@ -20,6 +20,9 @@ Most servos require a steady 50 Hz input signal with a periodic pulse from low t
 
 Raspberry Pi StackExchange Control Hardware PWM frequency: https://raspberrypi.stackexchange.com/questions/4906/control-hardware-pwm-frequency
 
+Raspberry Pi StackExchange Servo position with no pulse https://electronics.stackexchange.com/questions/68562/servo-position-with-no-pulse with an answer that has an interesting point:
+> Servo control signals are not actually PWM but a variant, pulse duration modulation: Servo position is not defined by the PWM duty cycle (i.e., ON vs OFF time) but only by the duration of the pulse. As long as it is anywhere in a range of (typically) 40 Hz to 200 Hz, the exact value of the frame rate is irrelevant. The servo expects to see a pulse every so many ms, this can vary within a wide range that differs from servo to servo.
+
 Servomechanism | Theory and Working Principle of Servo Motor: https://www.electrical4u.com/servo-motor-servo-mechanism-theory-and-working-principle/
 
 RASPBERRY PI LESSON 28: CONTROLLING A SERVO ON RASPBERRY PI WITH PYTHON: http://www.toptechboy.com/raspberry-pi/raspberry-pi-lesson-28-controlling-a-servo-on-raspberry-pi-with-python/
