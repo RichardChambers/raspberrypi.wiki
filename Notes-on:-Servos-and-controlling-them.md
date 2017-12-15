@@ -38,3 +38,5 @@ Fundamentals of working with servos https://www.princeton.edu/~mae412/TEXT/NTRAK
 RASPBERRY PI LESSON 28: CONTROLLING A SERVO ON RASPBERRY PI WITH PYTHON: http://www.toptechboy.com/raspberry-pi/raspberry-pi-lesson-28-controlling-a-servo-on-raspberry-pi-with-python/
 
 Positioning servo design example http://www.me.unm.edu/~starr/design
+
+Raspberry Pi and the IoT in C -- Pulse Width Modulation, Servos And More -- Controlling a Servo: https://www.iot-programmer.com/index.php/books/22-raspberry-pi-and-the-iot-in-c/chapters-raspberry-pi-and-the-iot-in-c/60-raspberry-pi-and-the-iot-in-c-pulse-width-modulation-servos-and-more?showall=&start=4
