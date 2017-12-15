@@ -4,17 +4,25 @@ A servo is a device which contains an electrical motor with gears to rotate a sh
 
 The electrical motor of a servo is typically a small DC motor that has high RPM but low torque and gears are used to gear down the speed at which the servo shaft is turned by the motor while increasing the torque applied to the motion of rotating the shaft.
 
-The servo shaft feedback circuitry is normally in the form of a potentiometer attached to the servo shaft which indicates the current shaft position with a particular voltage level, from zero to the maximum reference voltage indicating where in the range of angular motion the shaft is currently positioned.
+The servo shaft feedback circuitry for cheaper servos is normally in the form of a potentiometer attached to the servo shaft which indicates the current shaft position with a particular voltage level, from zero to the maximum reference voltage indicating where in the range of angular motion the shaft is currently positioned.
 
 The servo shaft position request circuitry is connected to a source of pulses in which the pulses are repeated at 50 Hz or 50 times per second. The width of the pulse indicates the desired servo shaft angular position.
 
 Within the servo there is circuitry which compares the servo shaft angular position as reported by the potentiometer against the requested shaft angular position as reported by the pulse width. A difference is reduced by using the motor of the servo to rotate the shaft in one direction or the other until the difference between the two signals, the potentiometer and the pulse circuitry is reduced to an acceptable amount of difference, the accuracy or allowable error factor of the positioning circuitry.
 
-Different servos have different ranges of motion. The SG90 servo is a fairly standard component of most hobbyist kits and has a range of 180 degrees.
+Different servos have different ranges of motion. The SG90 servo is a fairly standard component of most hobbyist kits and has a range of 180 degrees. The range of motion of different servos may vary and the method used to limit the range of motion may also vary from electrical devices to mechanical devices. The method used in the SG90 and many other servos is a physical limit stop built into the gears which is hit when the range limit is reached.
 
 ### Control servo position with PWM signaling
 
 Most servos require a steady 50 Hz input signal with a periodic pulse from low to high for a specified time and back to low. The width of the pulse, the amount of time the signal is high, indicates the rotational position of the shaft which is desired. As long as the pulse is seen 50 times a second with a specified width, the servo will maintain that shaft rotation position. If the width of the pulse changes then the shaft rotation position will be changed to match the position indicated by the new pulse width.
+
+A servo may have a rotation angle limiter which may be a physical nub or stop in the gearing to limit the range of angular rotation available with the servo. The SG90 has such a rotation angle limiting stop.
+
+**Warning:** Do not attempt to rotate the shaft of an SG90 outside of the range of -90 degrees to +90 degrees by using a pulse outside of the range of 1ms to 2ms. The SG90 is designed for a 180 degree arc.
+
+**Warning:** Do not play with the servo shaft by rotating it by hand. You run the risk of rotating the shaft far enough that the limit stop is hit. If the limit stop is struck with sufficient force it can broke off with loose piece interfering with the servo gears.
+
+**Warning:** A servo draws current based on the amount of work that it is doing and the amount of torque the motor is exerting to rotate the shaft. The current draw of an SG90 can easily exceed the limits of the power supply of a Raspberry Pi when the servo motor is rotating the servo shaft against a load. Doing so can cause the Raspberry Pi to fail.
 
 ### Resources for further reading
 
