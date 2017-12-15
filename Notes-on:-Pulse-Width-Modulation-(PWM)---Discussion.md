@@ -80,3 +80,5 @@ Technical introduction to Pulse Width Modulation circuits: https://www.engineers
 Using Pulse Width Modulation with motors: http://www.electronics-tutorials.ws/blog/pulse-width-modulation.html
 
 How to make a PWM circuit without a micro-controller: http://www.robotroom.com/PWM.html
+
+Raspberry Pi and the IoT In C -- Pulse Width Modulation, Servos and More: https://www.iot-programmer.com/index.php/books/22-raspberry-pi-and-the-iot-in-c/chapters-raspberry-pi-and-the-iot-in-c/60-raspberry-pi-and-the-iot-in-c-pulse-width-modulation-servos-and-more?showall=&start=1
