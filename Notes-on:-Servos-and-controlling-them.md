@@ -33,4 +33,8 @@ Raspberry Pi StackExchange Servo position with no pulse https://electronics.stac
 
 Servomechanism | Theory and Working Principle of Servo Motor: https://www.electrical4u.com/servo-motor-servo-mechanism-theory-and-working-principle/
 
+Fundamentals of working with servos https://www.princeton.edu/~mae412/TEXT/NTRAK2002/292-302.pdf
+
 RASPBERRY PI LESSON 28: CONTROLLING A SERVO ON RASPBERRY PI WITH PYTHON: http://www.toptechboy.com/raspberry-pi/raspberry-pi-lesson-28-controlling-a-servo-on-raspberry-pi-with-python/
+
+Positioning servo design example http://www.me.unm.edu/~starr/design
