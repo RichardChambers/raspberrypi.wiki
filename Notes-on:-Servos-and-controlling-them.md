@@ -20,9 +20,9 @@ A servo may have a rotation angle limiter which may be a physical nub or stop in
 
 **Warning:** Do not attempt to rotate the shaft of an SG90 outside of the range of -90 degrees to +90 degrees by using a pulse outside of the range of 1ms to 2ms. The SG90 is designed for a 180 degree arc.
 
-**Warning:** Do not play with the servo shaft by rotating it by hand. You run the risk of rotating the shaft far enough that the limit stop is hit. If the limit stop is struck with sufficient force it can broke off with loose piece interfering with the servo gears.
+**Warning:** Do not play with the servo shaft by rotating it by hand. You run the risk of rotating the shaft far enough that the limit stop is hit. If the limit stop is struck with sufficient force it can break off with the loose piece interfering with the servo gears.
 
-**Warning:** A servo draws current based on the amount of work that it is doing and the amount of torque the motor is exerting to rotate the shaft. The current draw of an SG90 can easily exceed the limits of the power supply of a Raspberry Pi when the servo motor is rotating the servo shaft against a load. Doing so can cause the Raspberry Pi to fail.
+**Warning:** A servo motor draws current based on the amount of work that it is doing and the amount of torque the motor is exerting to rotate the shaft. The current draw of an SG90 can easily exceed the limits of the power supply of a Raspberry Pi when the servo motor is rotating the servo shaft against a load. Doing so can cause the Raspberry Pi to fail.
 
 ### Resources for further reading
 
