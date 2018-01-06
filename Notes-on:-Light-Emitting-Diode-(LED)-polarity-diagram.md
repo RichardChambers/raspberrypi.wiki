@@ -11,4 +11,6 @@ Then the program would drive GPIO #17 HIGH to light the LED and drive it LOW to 
 
 See this article: Picking Resistors for LEDs https://www.evilmadscientist.com/2012/resistors-for-leds/
 
+See this somewhat technical article that provides details about various types of LEDs http://www.electronics-tutorials.ws/diode/diode_8.html
+
 ![diagram of LED polarity](https://github.com/RichardChambers/raspberrypi/blob/master/wiki_images/led_diagram.png)
