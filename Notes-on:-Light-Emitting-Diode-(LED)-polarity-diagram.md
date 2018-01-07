@@ -35,7 +35,9 @@ The first characteristic we are interested in is what is the maximum current tha
 
 In the table from the data sheet for a red LED we see that the maximum current is 20mA with the recommended range being 16mA to 18mA. We also see that the rated Power Dissipation is 105mW. We want to make sure that in our circuit design we stay within these recommended ranges.
 
-If we use this LED in a circuit with 2.2v and a current of 20mA then the LED will dissipate 44mW which is well within our power dissipation safety zone. If the current changes from 20mA to 100mA the dissipation will be 5 times greater or 220mW which is above the rated 105mW Power Dissipation for the LED so we could expect the LED to fail.
+Looking in the next table we find the Forward Voltage value of 2.2v. The Forward Voltage value is the voltage drop when current is flowing through the LED in the forward direction, from anode to cathode. See [What is “forward” and “reverse” voltage when working with diodes?](https://electronics.stackexchange.com/questions/10962/what-is-forward-and-reverse-voltage-when-working-with-diodes).
+
+If we use this LED in a circuit with 2.2v and a current of 20mA then the LED will dissipate 44mW which is well within our power dissipation safety zone. If the current changes from 20mA to 100mA the dissipation will be 5 times greater or 220mW which is above the rated 105mW Power Dissipation for the LED so we could expect the LED to fail. See [What happens to my LED when I supply too much current?](https://electronics.stackexchange.com/questions/14656/what-happens-to-my-led-when-i-supply-too-much-current).
 
 To reduce the current through the LED to the recommended levels, we will introduce a resistor into the circuit. What value resistor should we use?
 
