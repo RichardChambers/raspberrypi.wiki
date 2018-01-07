@@ -14,3 +14,44 @@ See this article: Picking Resistors for LEDs https://www.evilmadscientist.com/20
 See this somewhat technical article that provides details about various types of LEDs http://www.electronics-tutorials.ws/diode/diode_8.html
 
 ![diagram of LED polarity](https://github.com/RichardChambers/raspberrypi/blob/master/wiki_images/led_diagram.png)
+
+## Why a resistor is needed in an LED circuit
+
+An LED is a diode made from a semiconductor material which generates photons of light when current flows through the material. The more current through the LED, the more light the LED will emit, the brighter it will become until the amount of current is sufficient to damage the LED.
+
+An LED offers little resistance to the current flowing through it. Most of the little resistance it offers comes from the energy lost from the emitted light and this is so efficient that the resistance is pretty negligible. However as current increases, increasing the amount of light, the LED will at some point fail because the amount of current going through the LED causes material failures. With sufficient amounts of current, catastrophic material vaporization may result in what amounts to a small explosion within the LED exterior envelope. With reasonably normal currents found in digital circuits such as 3.3v or 5v the most likely result is the semiconductor material fails and stops conducting and the LED no longer glows.
+
+So the idea is to engineer the LED circuit so as to limit the amount of current flowing through the LED so that it is enough to cause the level of brightness desired without being so much that the LED material fails. We will add a resistor to the circuit to bring the total voltage drops to the total circuit voltage so as to restrict the amount of current the LED will draw.
+
+How does circuit voltage affect the current draw of an LED? Since an LED is a type of diode, the Shockley diode equation which describes the current at various levels of voltage which follows an exponential curve. Small changes in voltage make large changes in current. So using an LED in a circuit whose voltage is higher than the LED's Forward Voltage risks having the LED draw much more current than its recommended levels.
+
+See [Wikipedia topic LED Circuit](https://en.wikipedia.org/wiki/LED_circuit) as well as [Wikipedia topic Shockley diode equation](https://en.wikipedia.org/wiki/Shockley_diode_equation).
+
+An LED should have a data sheet that describes the LED's electrical characteristics and tolerances. For example see this data sheet [Model No.: YSL-R531R3D-D2](https://www.sparkfun.com/datasheets/Components/LED/COM-09590-YSL-R531R3D-D2.pdf).
+
+The first characteristic we are interested in is what is the maximum current that the LED can sustain before material failure is possible with LED failure and what is the recommended current range. That and other Maximum Ratings are in a table as duplicated below.
+
+<<<<<  insert table here >>>>>>>>>>>>>>>>
+
+In the table from the data sheet for a red LED we see that the maximum current is 20mA with the recommended range being 16mA to 18mA. We also see that the rated Power Dissipation is 105mW. We want to make sure that in our circuit design we stay within these recommended ranges.
+
+If we use this LED in a circuit with 2.2v and a current of 20mA then the LED will dissipate 44mW which is well within our power dissipation safety zone. If the current changes from 20mA to 100mA the dissipation will be 5 times greater or 220mW which is above the rated 105mW Power Dissipation for the LED so we could expect the LED to fail.
+
+To reduce the current through the LED to the recommended levels, we will introduce a resistor into the circuit. What value resistor should we use?
+
+We calculate a resistor value using Ohms Law, `V = I x R`. However we will make an algebraic transformation because we want to solve for Resistance rather than Voltage so we instead use the formula `R = V / I`.
+
+The value for I, current in Ampheres, is fairly obvious, lets just use the recommended max of 18mA or .018A in the transformed formula. But what value should we use for volts, V?
+
+We need to use the resistor's voltage drop which is the contribution the resistor makes to the total voltage drop of the entire circuit. So we will need to subtract the voltage drop contribution of the LED from the total circuit voltage to determine the voltage drop contribution needed from the resistor. The voltage drop of an LED is the forward voltage value, the voltage drop in a forward direction from anode to cathode, from the table above. 
+
+For a standard Raspberry Pi project using the 3.3v rail as a power source, the calculation would be `(3.3v - 2.2v) / .018A = 61 ohms`
+
+And the Power Dissipation using a resistor of that value would be:
+`P = V x I` or `3.3v * .018A = 0.0594 watts or 59.4mW`
+
+So why is a resistor value such as 200 ohms commonly used when the calculations indicate 61 ohms?
+
+The easy answer is that a 200 ohm resistor is a common resistor for many experiment kits and we want to use a common resistor if the light emitted by the LED will not noticably decrease.
+
+So if we change from a 61 ohm resistor to a 200 ohm resistor, what is the change in the current? Again we use Ohm's law this time to solve for current, `I = V / R` or `3.3v / 200 ohms = .0165A` and when we look at the LED data sheet we see that this value is in the recommended range of 16 mA to 18 mA.
